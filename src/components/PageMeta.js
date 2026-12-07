@@ -18,9 +18,9 @@ const pages = {
       "Explore M2 InstaCount, Sentinel Insulation, AutoSortPro, Spencer Burleigh, and OpenHome projects by Collin Burleigh.",
   },
   "/project/sentinel-quote-builder": {
-    title: "Sentinel Quote Builder | Collin Burleigh",
+    title: "Sentinel Quote to Job | Collin Burleigh",
     description:
-      "Explore demo screenshots of the custom quote builder Collin Burleigh built for Sentinel Insulation before it expanded into a field operations app.",
+      "See how Collin Burleigh's Sentinel Insulation quote builder expanded into an accepted-quote and job handoff workspace, with fictional demo screenshots.",
   },
   "/resume": {
     title: "Résumé | Collin Burleigh",

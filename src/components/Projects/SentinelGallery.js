@@ -1,30 +1,23 @@
 import React, { useState } from "react";
 
-const screens = [
-  { file: "01-estimate-builder.jpg", title: "Estimate builder", detail: "Work areas, materials, and a live estimate summary" },
-  { file: "02-quote-history.jpg", title: "Saved quotes", detail: "Searchable quotes with status and duplication" },
-  { file: "03-job-paperwork.jpg", title: "Job paperwork", detail: "Scheduling, billing, and installer notes" },
-  { file: "04-proposal-preview.jpg", title: "Proposal PDF", detail: "A customer-facing proposal generated from the quote" },
-];
-
-function SentinelGallery() {
+function SentinelGallery({ heading, intro, screens, imagePath, label }) {
   const [active, setActive] = useState(0);
   const screen = screens[active];
-  const image = `/sentinel-quote-demo/${screen.file}`;
+  const image = `${imagePath}/${screen.file}`;
 
   return (
-    <section className="sentinel-gallery" aria-label="Sentinel quote builder screenshots">
+    <section className="sentinel-gallery" aria-label={label}>
       <div className="sentinel-gallery__intro">
-        <h2>From quote to job paperwork</h2>
-        <p>Browse four screens from the earlier quote-focused version. Customer and pricing details are fictional demo data.</p>
+        <h2>{heading}</h2>
+        <p>{intro}</p>
       </div>
       <div className="sentinel-gallery__content">
-        <a className="sentinel-gallery__preview" href={image} target="_blank" rel="noopener noreferrer" aria-label={`Open full ${screen.title} screenshot`}>
-          <img src={image} alt={`${screen.title}: ${screen.detail}`} loading="lazy" />
+        <a className={`sentinel-gallery__preview${screen.portrait ? " sentinel-gallery__preview--portrait" : ""}`} href={image} target="_blank" rel="noopener noreferrer" aria-label={`Open full ${screen.title} screenshot`}>
+          <img src={image} alt={`${screen.title}: ${screen.detail}`} width={screen.width} height={screen.height} loading="lazy" />
           <span>Open full image ↗</span>
         </a>
         <div className="sentinel-gallery__details">
-          <div className="sentinel-gallery__controls" aria-label="Choose a screenshot">
+          <div className="sentinel-gallery__controls" role="group" aria-label={`Choose a ${label.toLowerCase()} screenshot`}>
             {screens.map((item, index) => (
               <button
                 type="button"
@@ -37,7 +30,7 @@ function SentinelGallery() {
               </button>
             ))}
           </div>
-          <p className="sentinel-gallery__caption">{screen.detail}</p>
+          <p className="sentinel-gallery__caption" aria-live="polite">{screen.detail}</p>
         </div>
       </div>
     </section>
