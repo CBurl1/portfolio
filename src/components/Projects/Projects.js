@@ -43,7 +43,7 @@ function Projects() {
               demoLink="https://sentinelinsulation.com/"
               buttonText="Visit website"
               detailLink="/project/sentinel-quote-builder"
-              detailText="Quote builder screenshots"
+              detailText="From quote to job"
             />
           </div>
 
