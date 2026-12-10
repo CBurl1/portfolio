@@ -1,5 +1,4 @@
 import React from "react";
-import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import { CgWebsite } from "react-icons/cg";
 import { BsPlayCircle } from "react-icons/bs";
@@ -33,25 +32,30 @@ function ProjectArt({ kind }) {
 function ProjectCards(props) {
   const VisualIcon = visualIcons[props.visualKind] || FiHome;
   return (
-    <Card className="project-card-view">
+    <article className={`project-card-view${props.preview ? " project-card-view--preview" : ""}`}>
       <div className={`project-card-visual project-card-visual--${props.visualKind || "home"}`}>
         <div className="project-card-visual__icon" aria-hidden="true"><VisualIcon /></div>
-        <ProjectArt kind={props.visualKind} />
+        {props.preview ? (
+          <img
+            className="project-card-visual__screen"
+            src={props.preview.src}
+            alt={props.preview.alt}
+            width={props.preview.width}
+            height={props.preview.height}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : <ProjectArt kind={props.visualKind} />}
         <div>
           <h2 className="project-card-visual__title">{props.visualLabel || props.title}</h2>
           <small>{props.visualSubtitle}</small>
         </div>
       </div>
 
-      <Card.Body className="project-card-body">
+      <div className="project-card-body">
         <div className="project-card-category">{props.category}</div>
-        <Card.Text>
-          {props.description}
-        </Card.Text>
-
-        {Array.isArray(props.tags) && props.tags.length > 0 && (
-          <p className="project-stack">{props.tags.join(" · ")}</p>
-        )}
+        <p className="card-text">{props.description}</p>
+        {props.result && <p className="project-card-result">{props.result}</p>}
 
         <div className="project-actions">
           {props.demoLink && (
@@ -77,8 +81,11 @@ function ProjectCards(props) {
             {props.evidenceText || "Read the case study"}
           </a>
         )}
-      </Card.Body>
-    </Card>
+        {Array.isArray(props.tags) && props.tags.length > 0 && (
+          <p className="project-stack">{props.tags.join(" · ")}</p>
+        )}
+      </div>
+    </article>
   );
 }
 

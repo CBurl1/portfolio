@@ -23,16 +23,17 @@ function App() {
     <Router>
       <PageMeta />
       <div className="App">
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
         <ScrollToTop />
-        <Routes>
+        <main id="main-content" tabIndex="-1"><Routes>
           <Route path="/" element={<Home />} />
           <Route path="/project" element={<Projects />} />
           <Route path="/project/sentinel-quote-builder" element={<SentinelQuoteBuilder />} />
           <Route path="/about" element={<About />} />
           <Route path="/resume" element={<ResumeNew />} />
           <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
+        </Routes></main>
         <Footer />
       </div>
     </Router>
