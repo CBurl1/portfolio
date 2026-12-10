@@ -317,9 +317,9 @@ main:focus{outline:none}
   .home-about-social h2{font-size:1.2rem}
   .page-header__title{font-size:2.65rem}
   .page-header__subtitle{font-size:.9rem}
-  .project-card--feature .project-card-visual{min-height:155px;padding:1.2rem}
+  .project-card--feature .project-card-visual{min-height:215px;padding:1.2rem}
   .project-card--feature .project-card-body{padding:1.2rem!important}
-  .project-card-visual{min-height:155px;padding:1.2rem}
+  .project-card-visual{min-height:215px;padding:1.2rem}
   .project-card-body{padding:1.2rem!important}
   .project-card-view .card-text{font-size:.9rem!important}
   .project-card-result{font-size:.86rem}
