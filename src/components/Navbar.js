@@ -25,7 +25,7 @@ function NavBar() {
     return () => window.removeEventListener("scroll", scrollHandler);
   }, []);
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => path === "/project" ? location.pathname.startsWith(path) : location.pathname === path;
 
   return (
     <Navbar
@@ -56,6 +56,7 @@ function NavBar() {
                 to="/"
                 onClick={() => updateExpanded(false)}
                 className={isActive("/") ? "nav-active" : ""}
+                aria-current={isActive("/") ? "page" : undefined}
               >
                 <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
               </Nav.Link>
@@ -67,6 +68,7 @@ function NavBar() {
                 to="/about"
                 onClick={() => updateExpanded(false)}
                 className={isActive("/about") ? "nav-active" : ""}
+                aria-current={isActive("/about") ? "page" : undefined}
               >
                 <AiOutlineUser style={{ marginBottom: "2px" }} /> About
               </Nav.Link>
@@ -78,6 +80,7 @@ function NavBar() {
                 to="/project"
                 onClick={() => updateExpanded(false)}
                 className={isActive("/project") ? "nav-active" : ""}
+                aria-current={isActive("/project") ? "page" : undefined}
               >
                 <AiOutlineFundProjectionScreen style={{ marginBottom: "2px" }} />{" "}
                 Projects
@@ -90,6 +93,7 @@ function NavBar() {
                 to="/resume"
                 onClick={() => updateExpanded(false)}
                 className={isActive("/resume") ? "nav-active" : ""}
+                aria-current={isActive("/resume") ? "page" : undefined}
               >
                 <CgFileDocument style={{ marginBottom: "2px" }} /> Resume
               </Nav.Link>

@@ -21,6 +21,7 @@ const projects = [
     ],
     result: "42 → 22 hours",
     resultContext: "One roughly 4,500-SKU year-end count",
+    href: "/project#project-m2",
   },
   {
     id: "files",
@@ -37,6 +38,7 @@ const projects = [
     ],
     result: "12.5K+ files",
     resultContext: "Organized by 132 active users during operation",
+    href: "/project#project-autosortpro",
   },
   {
     id: "field",
@@ -53,11 +55,13 @@ const projects = [
     ],
     result: "Field to office",
     resultContext: "Assigned jobs on mobile with office-only financial access",
+    href: "/project/sentinel-quote-builder",
   },
 ];
 
 function HeroVisual() {
   const [activeId, setActiveId] = useState("inventory");
+  const [direction, setDirection] = useState("forward");
   const activeProject = projects.find((project) => project.id === activeId);
   const ProjectIcon = activeProject.icon;
 
@@ -79,7 +83,10 @@ function HeroVisual() {
             className={`hv-chip${project.id === activeId ? " hv-chip--active" : ""}`}
             aria-label={project.label}
             aria-pressed={project.id === activeId}
-            onClick={() => setActiveId(project.id)}
+            onClick={() => {
+              setDirection(projects.findIndex((item) => item.id === project.id) > projects.findIndex((item) => item.id === activeId) ? "forward" : "backward");
+              setActiveId(project.id);
+            }}
           >
             <span className="hv-chip__full">{project.label}</span>
             <span className="hv-chip__short" aria-hidden="true">{project.shortLabel}</span>
@@ -87,7 +94,7 @@ function HeroVisual() {
         ))}
       </div>
 
-      <div className="hero-visual__content" aria-live="polite" key={activeId}>
+      <div className={`hero-visual__content hero-visual__content--${direction}`} aria-live="polite" key={activeId}>
         <div className="hero-visual__intro">
           <h3>{activeProject.title}</h3>
           <p>{activeProject.description}</p>
@@ -112,7 +119,7 @@ function HeroVisual() {
         </div>
         <div className="hero-visual__footer">
           <span>{activeProject.stack}</span>
-          <Link to="/project" aria-label="Explore all projects">All projects <FiArrowRight aria-hidden="true" /></Link>
+          <Link to={activeProject.href} aria-label={`View ${activeProject.label} project`}>View project <FiArrowRight aria-hidden="true" /></Link>
         </div>
       </div>
     </div>

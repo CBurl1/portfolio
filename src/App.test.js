@@ -16,10 +16,12 @@ test("presents software engineering work and navigates to projects", () => {
 
   expect(screen.getByText(/Collin Burleigh · Software Engineer/i)).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /I build useful software/i })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main-content");
 
   fireEvent.click(screen.getByRole("link", { name: /Explore Projects/i }));
   expect(document.title).toBe("Projects | Collin Burleigh");
   expect(screen.getByRole("heading", { name: /Selected projects/i })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("aria-current", "page");
   expect(screen.getAllByText("AutoSortPro").length).toBeGreaterThan(0);
   expect(screen.getAllByText("M2 InstaCount").length).toBeGreaterThan(0);
   expect(screen.getByText(/132 active users organized 12.5K\+ files/i)).toBeInTheDocument();
@@ -50,5 +52,6 @@ test("built and shipped shows the selected project's real workflow", () => {
   expect(screen.getByRole("button", { name: "AutoSortPro" })).toHaveAttribute("aria-pressed", "true");
   expect(screen.getByText("Find & export")).toBeInTheDocument();
   expect(screen.getByText("12.5K+ files")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "View AutoSortPro project" })).toHaveAttribute("href", "/project#project-autosortpro");
   expect(screen.queryByText("42 → 22 hours")).not.toBeInTheDocument();
 });

@@ -13,6 +13,19 @@ pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/$
 function ResumeNew() {
   const frameRef = useRef(null);
   const [pageWidth, setPageWidth] = useState(612);
+  const [showPreview, setShowPreview] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 768px)").matches);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const update = () => setShowPreview(media.matches);
+    update();
+    if (media.addEventListener) {
+      media.addEventListener("change", update);
+      return () => media.removeEventListener("change", update);
+    }
+    media.addListener(update);
+    return () => media.removeListener(update);
+  }, []);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -32,7 +45,7 @@ function ResumeNew() {
     }
     window.addEventListener("resize", updateWidth);
     return () => window.removeEventListener("resize", updateWidth);
-  }, []);
+  }, [showPreview]);
 
   const pageScale = Math.min(1.55, pageWidth / 612);
 
@@ -59,17 +72,32 @@ function ResumeNew() {
           </div>
         </div>
 
-        <div className="resume-preview-head"><h2>Preview</h2><span>US Letter · One page</span></div>
-        <div className="resume-frame" ref={frameRef}>
-          <Document
-            file={pdf}
-            className="d-flex justify-content-center"
-            loading={<p className="resume-frame__message">Loading preview…</p>}
-            error={<p className="resume-frame__message">Preview unavailable. Use the download button above.</p>}
-          >
-            <Page pageNumber={1} scale={pageScale} />
-          </Document>
-        </div>
+        {showPreview ? (
+          <>
+            <div className="resume-preview-head"><h2>Preview</h2><span>US Letter · One page</span></div>
+            <div className="resume-frame" ref={frameRef}>
+              <Document
+                file={pdf}
+                className="d-flex justify-content-center"
+                loading={<p className="resume-frame__message">Loading preview…</p>}
+                error={<p className="resume-frame__message">Preview unavailable. Use the download button above.</p>}
+              >
+                <Page pageNumber={1} scale={pageScale} />
+              </Document>
+            </div>
+          </>
+        ) : (
+          <section className="resume-mobile-summary" aria-label="Résumé highlights">
+            <h2>At a glance</h2>
+            <p>Python backend and full-stack engineer building practical tools for inventory, documents, and field operations.</p>
+            <ul>
+              <li><strong>M2 InstaCount:</strong> Built and still maintain barcode counts, receiving, and picking for an ecommerce business.</li>
+              <li><strong>Sentinel Insulation:</strong> Built a quote tool that grew into a mobile-friendly field and office app.</li>
+              <li><strong>AutoSortPro:</strong> Built a Python file organizer used to process more than 12,500 files during operation.</li>
+            </ul>
+            <p>Flatiron School Software Engineering program, 2023. Download the PDF for experience, skills, and education details.</p>
+          </section>
+        )}
       </Container>
     </Container>
   );
