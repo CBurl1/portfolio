@@ -121,6 +121,7 @@ main:focus{outline:none}
 .project-card--feature .project-card-visual__screen{width:min(76%,350px);height:175px;right:-1.2rem;top:2.1rem}
 .project-card-view:hover .project-card-visual__screen{transform:translateY(0) rotate(0);box-shadow:0 16px 30px rgba(10,29,38,.34)}
 .project-card-visual{position:relative;min-height:174px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:1.4rem;background:#625d7c;color:#fff;isolation:isolate}
+.project-card:not(.project-card--feature) .project-card-view--preview .project-card-visual{min-height:215px}
 .project-card-visual--field{background:#315972}
 .project-card-visual--inventory{background:#266c69}
 .project-card-visual--files{background:#2d6489}

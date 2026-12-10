@@ -73,12 +73,15 @@ function Projects() {
               visualKind="photography"
               visualLabel="Spencer Burleigh"
               visualSubtitle="Jekyll · S3 photo feed"
+              preview={{ src: "/project-previews/spencer-photo-feed.jpg", alt: "Spencer Burleigh's photo feed showing a three-column gallery of architecture and travel photographs", width: 890, height: 300 }}
               category="Client website"
               title="Spencer Burleigh"
               description="I redesigned and maintained a Jekyll site for a year, fixed image and path bugs, and built an S3-backed photo feed."
               tags={["Jekyll", "JavaScript", "AWS S3", "Frontend"]}
               demoLink="https://spencerburleigh.com/"
               buttonText="Visit website"
+              evidenceLink="https://spencerburleigh.com/photos/"
+              evidenceText="View the photo feed"
             />
           </div>
 
