@@ -54,7 +54,7 @@ function ResumeNew() {
       <Container>
         <PageHeader
           title="Résumé"
-          subtitle="A one-page overview of my software work and experience."
+
         />
 
         <div className="resume-toolbar">
@@ -89,11 +89,11 @@ function ResumeNew() {
         ) : (
           <section className="resume-mobile-summary" aria-label="Résumé highlights">
             <h2>At a glance</h2>
-            <p>Python backend and full-stack engineer building practical tools for inventory, documents, and field operations.</p>
+            <p>I work mostly in Python, Flask, FastAPI and PostgreSQL.</p>
             <ul>
-              <li><strong>M2 InstaCount:</strong> Built and still maintain barcode counts, receiving, and picking for an ecommerce business.</li>
-              <li><strong>Sentinel Insulation:</strong> Built a quote tool that grew into a mobile-friendly field and office app.</li>
-              <li><strong>AutoSortPro:</strong> Built a Python file organizer used to process more than 12,500 files during operation.</li>
+              <li><strong>M2 InstaCount:</strong> I built and maintain the tools Historia Emporium uses to count stock and pick orders.</li>
+              <li><strong>Sentinel Insulation:</strong> I connected customer estimates to the work tickets installers use on site.</li>
+              <li><strong>AutoSortPro:</strong> 132 active users organized 12,500+ files before the service closed.</li>
             </ul>
             <p>Flatiron School Software Engineering program, 2023. Download the PDF for experience, skills, and education details.</p>
           </section>

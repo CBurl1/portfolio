@@ -1,57 +1,24 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import {
-  AiOutlineFundProjectionScreen,
-  AiOutlineArrowRight,
-} from "react-icons/ai";
-import { CgFileDocument } from "react-icons/cg";
 import HeroVisual from "./HeroVisual";
 import Home2 from "./Home2";
 
-function Home() {
-  return (
-    <section>
-      <Container fluid className="home-section" id="home">
-        <Container className="home-content">
-          <Row className="align-items-center">
-            <Col md={7} className="home-header">
-              <p className="hero-kicker">
-                Collin Burleigh · Software Engineer
-              </p>
-
-              <h1 className="heading-name">
-                I build <strong className="main-name">useful software</strong> from idea to production
-              </h1>
-
-              <p className="hero-summary">
-                I build Python backend services and full-stack applications for
-                real workflows. My work includes inventory software, a field
-                operations platform, and client websites.
-              </p>
-
-              <div className="home-cta-row">
-                <Link to="/project" className="btn-gradient">
-                  <AiOutlineFundProjectionScreen />
-                  Explore Projects
-                  <AiOutlineArrowRight />
-                </Link>
-                <Link to="/resume" className="btn-ghost">
-                  <CgFileDocument />
-                  View Resume
-                </Link>
-              </div>
-            </Col>
-
-            <Col md={5} style={{ paddingBottom: 20 }}>
-              <HeroVisual />
-            </Col>
-          </Row>
-        </Container>
-      </Container>
-      <Home2 />
-    </section>
-  );
+export default function Home() {
+  return <>
+    <Container className="landing">
+      <header>
+        <h1>Collin Burleigh</h1>
+        <p className="byline">Software engineer in New Hampshire</p>
+        <p>I used to pick and ship orders at an ecommerce business. When our picking software kept breaking, I wrote a replacement that ran on the same handheld scanner.</p>
+        <p>These days I work mostly in Python. I’m looking for a backend role where I can build software with a team.</p>
+        <div className="home-cta-row">
+          <Link to="/project" className="btn-gradient">View projects</Link>
+          <Link to="/resume" className="btn-ghost">Résumé</Link>
+        </div>
+      </header>
+      <HeroVisual />
+    </Container>
+    <Home2 />
+  </>;
 }
-
-export default Home;

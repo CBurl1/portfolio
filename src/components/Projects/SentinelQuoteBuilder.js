@@ -28,37 +28,31 @@ function SentinelQuoteBuilder() {
         <PageHeader
           title="Sentinel"
           accent="quote to job"
-          subtitle="How a custom estimator grew into a job handoff workspace, then a broader operations app."
+          subtitle="I built Sentinel’s estimator, then connected it to the work tickets installers take on site."
         />
-        <div className="sentinel-detail-copy">
-          <div>
-            <h2>First, a better quote</h2>
-            <p>I built an estimator around insulation work areas, material quantities, labor, and pricing rules. Staff could save quotes, search products, reuse templates, and generate a customer proposal.</p>
-          </div>
-          <div>
-            <h2>Then, a job handoff</h2>
-            <p>In Phase 1, I connected accepted quotes to jobs. The office could review the agreed scope and price, follow a handoff checklist, and prepare an installer work ticket from the same information.</p>
-          </div>
-        </div>
         <SentinelGallery
           heading="The quote builder"
-          intro="Screens from the earlier version, using fictional customer and pricing data."
+          intro="The office enters measurements, materials and labor to price each work area and generate a proposal. All screens use sample data."
           screens={quoteScreens}
           imagePath="/sentinel-quote-demo"
           label="Sentinel quote builder"
         />
         <div className="sentinel-detail-bridge">
           <h2>One accepted quote, one linked job</h2>
-          <p>Phase 1 added checks for the details needed to start a job. Saving a complete, accepted quote creates a linked job and preserves a snapshot of the agreed scope and price. Saving it again does not create a duplicate job.</p>
+          <p>What happens if someone saves an accepted quote twice? Once the required details are in place, the first save creates a job and preserves the agreed price and scope. Saving again links back to the same job, so the crew doesn’t get a duplicate.</p>
         </div>
         <SentinelGallery
-          heading="The Phase 1 workspace"
-          intro="Follow the quote into the office handoff. These local demo screens use fictional customers, addresses, and prices."
+          heading="Getting the job ready"
+          intro="In the first release, the office could check the accepted scope, complete a checklist and print a ticket for the crew."
           screens={phaseOneScreens}
           imagePath="/sentinel-phase1-demo"
           label="Sentinel Phase 1 workspace"
         />
-        <p className="sentinel-detail-next">Later work expanded the platform with shared scheduling, installer updates, materials, supplier comparisons, and job finances. Those features are beyond the Phase 1 screens shown here.</p>
+        <section className="later">
+          <h2>What installers can see</h2>
+          <p>After the version shown above, I added scheduling and mobile access. Installers can see assigned jobs, add photos and record materials they brought back. Prices and commissions stay in the office.</p>
+          <p>I used Supabase Row Level Security to restrict database access. I also check the user’s role and job assignment on the server before sending a document. That way, forwarding a link doesn’t give someone permission to open it.</p>
+        </section>
       </Container>
     </Container>
   );
