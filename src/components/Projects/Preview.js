@@ -19,7 +19,7 @@ export default function Preview({ src, title, alt, width, height, className, eag
     }
   }
   return <>
-    <a className={className} href={src} onClick={enlarge} aria-label={`Open full ${title} screenshot`} aria-haspopup="dialog">
+    <a className={className} href={src} onClick={enlarge} aria-label={`Open full ${title} screenshot`}>
       <img src={src} alt={alt} width={width} height={height} loading={eager ? "eager" : "lazy"} />
       <span><FiMaximize2 aria-hidden="true"/> Enlarge</span>
     </a>
