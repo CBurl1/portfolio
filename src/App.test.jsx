@@ -1,13 +1,6 @@
+import { expect, test, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
-
-jest.mock("./components/Particle", () => function MockParticle() {
-  return null;
-});
-
-jest.mock("./components/ScrollToTop", () => function MockScrollToTop() {
-  return null;
-});
 
 test("presents software engineering work and navigates to projects", () => {
   render(<App />);
@@ -43,13 +36,42 @@ test.each([
   [/Sentinel Insulation/, "/project/sentinel-quote-builder", "Sentinel quote to job"],
   [/AutoSortPro/, "/project#project-autosortpro", "AutoSortPro"],
 ])("links the homepage preview directly to %s", (name, path, heading) => {
-  window.history.replaceState({}, "", "/");
   render(<App />);
   const link = screen.getByRole("link", { name });
   expect(link).toHaveAttribute("href", path);
   fireEvent.click(link);
   const title = screen.getByRole("heading", { name: heading });
   if (window.location.hash) {
-    expect(document.getElementById(window.location.hash.slice(1))).toContainElement(title);
+    const target = document.getElementById(window.location.hash.slice(1));
+    expect(target).toContainElement(title);
+    expect(Element.prototype.scrollIntoView.mock.contexts).toContain(target);
   }
+});
+
+test("loads About directly and preserves the page metadata and portrait", () => {
+  window.history.replaceState({}, "", "/about");
+  render(<App />);
+  expect(document.title).toBe("About | Collin Burleigh");
+  expect(screen.getByRole("img", { name: "Collin Burleigh" })).toHaveAttribute("src", expect.stringContaining("collin"));
+  expect(screen.getByText(/Registered Scrum Master/)).toBeInTheDocument();
+});
+
+test("mobile résumé keeps both PDF links and the text summary", () => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+  }));
+  window.history.replaceState({}, "", "/resume");
+  render(<App />);
+  expect(screen.getByRole("heading", { name: "At a glance" })).toBeInTheDocument();
+  const download = screen.getByText("Download PDF").closest("a");
+  expect(download).toHaveAttribute("download", "Collin_Burleigh_Software_Engineer_Resume.pdf");
+  expect(download.href).toMatch(/\.pdf$/);
+  expect(screen.getByText("Open in new tab").closest("a").href).toBe(download.href);
+});
+
+test("unknown routes return to the homepage", () => {
+  window.history.replaceState({}, "", "/not-a-page");
+  render(<App />);
+  expect(window.location.pathname).toBe("/");
+  expect(screen.getByRole("heading", { name: "Collin Burleigh" })).toBeInTheDocument();
 });
