@@ -1,0 +1,11 @@
+{
+  "framework": "vite",
+  "outputDirectory": "build",
+  "rewrites": [
+    {
+      "source": "/static/media/Collin_Burleigh_Software_Engineer_Resume.:hash.pdf",
+      "destination": "/Collin_Burleigh_Software_Engineer_Resume.pdf"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

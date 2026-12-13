@@ -15,18 +15,18 @@ The production applications and client sites are maintained separately. This rep
 
 ## Portfolio stack
 
-React 17, React Router, React Bootstrap, CSS, React Icons, tsParticles, and react-pdf. The site is hosted on Vercel.
+React 18, React Router 7, React Bootstrap, CSS, React Icons, react-pdf, and Vite. The site is hosted on Vercel.
 
 ## Run locally
 
-Use a current Node.js LTS release and npm:
+Use Node.js 22.13 or newer in the Node 22 LTS line and npm. With nvm, run `nvm use` first.
 
 ```bash
 npm ci
 npm start
 ```
 
-Create a production build with `npm run build`. Run the test suite with `CI=true npm test -- --watch=false`.
+Run the Vitest suite with `npm test` and check dependencies with `npm audit`. Create a production build in `build/` with `npm run build` and serve it locally with `npm run preview`.
 
 The résumé PDF is generated from `scripts/build-resume.py` using ReportLab. The social sharing image is generated from `public/og-image.svg` with `npm run build:og`.
 

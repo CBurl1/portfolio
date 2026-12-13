@@ -1,14 +1,14 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Container } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import { AiOutlineDownload } from "react-icons/ai";
 import { FiExternalLink, FiFileText } from "react-icons/fi";
-import { Document, Page, pdfjs } from "react-pdf";
-import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import PageHeader from "../PageHeader";
 import pdf from "../../Assets/Collin_Burleigh_Software_Engineer_Resume.pdf";
 
-pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+const ResumePreview = lazy(() => import("./ResumePreview").catch(() => ({
+  default: () => <p className="resume-frame__message">Preview unavailable. Use the download button above.</p>,
+})));
 
 function ResumeNew() {
   const frameRef = useRef(null);
@@ -76,14 +76,9 @@ function ResumeNew() {
           <>
             <div className="resume-preview-head"><h2>Preview</h2><span>US Letter · One page</span></div>
             <div className="resume-frame" ref={frameRef}>
-              <Document
-                file={pdf}
-                className="d-flex justify-content-center"
-                loading={<p className="resume-frame__message">Loading preview…</p>}
-                error={<p className="resume-frame__message">Preview unavailable. Use the download button above.</p>}
-              >
-                <Page pageNumber={1} scale={pageScale} />
-              </Document>
+              <Suspense fallback={<p className="resume-frame__message">Loading preview…</p>}>
+                <ResumePreview file={pdf} scale={pageScale} />
+              </Suspense>
             </div>
           </>
         ) : (
