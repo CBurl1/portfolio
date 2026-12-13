@@ -1,7 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
-import HeroVisual from "./components/Home/HeroVisual";
-import { MemoryRouter } from "react-router-dom";
 
 jest.mock("./components/Particle", () => function MockParticle() {
   return null;
@@ -40,26 +38,18 @@ test("presents software engineering work and navigates to projects", () => {
   expect(screen.getByRole("link", { name: "Open full Job handoff screenshot" })).toHaveAttribute("href", "/sentinel-phase1-demo/04-phase1-job-handoff.jpg");
 });
 
-test("built and shipped shows the selected project's real workflow", () => {
-  render(<MemoryRouter><HeroVisual /></MemoryRouter>);
-
-  expect(screen.getByRole("button", { name: "M2 InstaCount" })).toHaveAttribute("aria-pressed", "true");
-  const click = name => fireEvent.click(screen.getByRole("button", { name }));
-  click("Scan a roll");
-  click("Scan next roll");
-  click("Finish count");
-  expect(screen.getByText("1 roll short")).toBeInTheDocument();
-  click("Reset demo");
-  expect(screen.getByText("Scan a roll")).toBeInTheDocument();
-  click("AutoSortPro");
-  click("Read text with OCR");
-  click("File receipt");
-  expect(screen.getByText("2026-04-12_Pine-Supply.pdf")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /View AutoSortPro project/ })).toHaveAttribute("href", "/project#project-autosortpro");
-  click("Sentinel ERP");
-  expect(screen.getByText(/1,800/)).toBeInTheDocument();
-  click("Accept quote");
-  click("View installer ticket");
-  expect(screen.queryByText(/1,800/)).not.toBeInTheDocument();
-  expect(screen.getByText("12 Maple Lane")).toBeInTheDocument();
+test.each([
+  [/M2 InstaCount/, "/project#project-m2", "M2 InstaCount"],
+  [/Sentinel Insulation/, "/project/sentinel-quote-builder", "Sentinel quote to job"],
+  [/AutoSortPro/, "/project#project-autosortpro", "AutoSortPro"],
+])("links the homepage preview directly to %s", (name, path, heading) => {
+  window.history.replaceState({}, "", "/");
+  render(<App />);
+  const link = screen.getByRole("link", { name });
+  expect(link).toHaveAttribute("href", path);
+  fireEvent.click(link);
+  const title = screen.getByRole("heading", { name: heading });
+  if (window.location.hash) {
+    expect(document.getElementById(window.location.hash.slice(1))).toContainElement(title);
+  }
 });

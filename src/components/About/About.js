@@ -33,6 +33,9 @@ function About() {
           <p className="skill-certification">
             HackerRank SQL (Intermediate) certification, earned November 2026. <a href="https://www.hackerrank.com/certificates/C0769D498A02" target="_blank" rel="noopener noreferrer">View verified credential ↗</a>
           </p>
+          <p className="skill-certification">
+            Registered Scrum Master (RSM), earned December 2023. Expired December 2024.
+          </p>
         </section>
 
         <section className="about-block">
