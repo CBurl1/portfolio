@@ -14,7 +14,7 @@ function Projects() {
               visualKind="inventory"
               preview={{ src: "/project-previews/m2-receiving-demo.jpg", alt: "M2 InstaCount receiving screen from a public demo recording, showing barcode scanning and a scanned-item summary", width: 1200, height: 668 }}
               title="M2 InstaCount"
-              description="I built M2 InstaCount to count and receive stock at Historia Emporium. When Veeqo’s picking tool kept breaking, I added a picking screen that ran in the browser on our Android barcode scanner. It pulled order and inventory data from the Magento and Veeqo APIs."
+              description="I built M2 InstaCount for the team at Historia Emporium to receive shipments, count inventory and review discrepancies. When Veeqo’s picking tool kept breaking, I added a picking screen that ran in the browser on our Android barcode scanner. It pulled order and inventory data from the Magento and Veeqo APIs."
               result="One year-end count of about 4,500 SKUs took 22 hours, down from 42. In four timed runs, picking took 22% less time on average."
               tags={["Python", "Flask", "React", "PostgreSQL"]}
               demoLink="https://m2instacount.com"
@@ -72,7 +72,7 @@ function Projects() {
             <ProjectCard
               visualKind="home"
               title="OpenHome"
-              description="I built a voice prototype with the OpenAI API on OpenHome’s new OS. To give longer conversations context, I saved chats as JSON and included summaries in later prompts."
+              description="With grant funding, I built a voice prototype on OpenHome’s new OS using the OpenAI API. To give longer conversations context, I saved chats as JSON and included summaries in later prompts."
               tags={["Python", "OpenAI API"]}
               videoDemo="https://www.loom.com/share/a29cbce183324c6fa0dc31b8ea0389e8"
             />

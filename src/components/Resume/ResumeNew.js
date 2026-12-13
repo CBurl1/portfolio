@@ -89,9 +89,9 @@ function ResumeNew() {
         ) : (
           <section className="resume-mobile-summary" aria-label="Résumé highlights">
             <h2>At a glance</h2>
-            <p>I work mostly in Python, Flask, FastAPI and PostgreSQL.</p>
+            <p>I build Python backends with Flask or FastAPI and use PostgreSQL for storage.</p>
             <ul>
-              <li><strong>M2 InstaCount:</strong> I built and maintain the tools Historia Emporium uses to count stock and pick orders.</li>
+              <li><strong>M2 InstaCount:</strong> I built and maintain the tools Historia Emporium uses to receive shipments, count stock and pick orders.</li>
               <li><strong>Sentinel Insulation:</strong> I connected customer estimates to the work tickets installers use on site.</li>
               <li><strong>AutoSortPro:</strong> 132 active users organized 12,500+ files before the service closed.</li>
             </ul>

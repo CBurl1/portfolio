@@ -3,10 +3,11 @@ import React from "react";
 const experiences = [
   {
     role: "Independent Software Developer",
-    org: "Client and product work",
+    org: "Freelance and product development",
     period: "Jun 2023 – Present",
     bullets: [
-      "I still add features to M2 InstaCount for Historia Emporium and manage its SEO. I also built Sentinel’s estimating software, rebuilt its WordPress site and manage its SEO.",
+      "My freelance work includes building web apps and maintaining client sites. For Sentinel Insulation, I turned a custom quote builder into a system for scheduling crews, ordering materials and tracking job costs.",
+      "I still add features to M2 InstaCount based on what the team at Historia Emporium needs. I also manage SEO for M2 InstaCount and the WordPress site I rebuilt for Sentinel.",
     ],
   },
   {
@@ -19,18 +20,18 @@ const experiences = [
     org: "Historia Emporium",
     period: "2023 – Aug 2026",
     bullets: [
-      "I wrote Python scripts to collect product images with Beautiful Soup and compare new listings with sold items on eBay by name, brand, GTIN and MPN.",
-      "I helped build a listing tool that uses OpenCV to crop and color correct photos and the OpenAI API to fill in product details.",
-      "I coached a teammate on keeping projects manageable and handling API keys securely.",
+      "I used Python and Beautiful Soup to collect product photos for new arrivals and consignment listings.",
+      "I helped build a listing tool that crops and color-corrects photos with OpenCV, fills in product details with the OpenAI API and suggests prices based on past eBay sales. I wrote the script that matches sold items by name, brand, GTIN and MPN.",
+      "I mentored a teammate with no technical background on using AI coding tools safely and protecting API keys. I regularly reviewed their system designs and helped them decide what to build and what to leave out.",
     ],
   },
   {
-    role: "Application Developer · Contract",
+    role: "Application Developer · Grant",
     org: "OpenHome",
     period: "Jan 2024 – Apr 2024",
 
     bullets: [
-      "I adapted a voice app as OpenHome’s new operating system changed during development.",
+      "I built a grant-funded voice prototype with Python and the OpenAI API, adapting it as OpenHome’s operating system changed.",
     ],
   },
 ];

@@ -159,14 +159,15 @@ def main(output=OUTPUT):
     story.extend(Paragraph(f"<b>{label}:</b> {value}", SMALL) for label, value in skills)
     story += section("Engineering experience")
     story.append(Paragraph("Independent Software Developer  |  Jun 2023 - Present", ITEM))
+    story.append(Paragraph("Selected freelance and independent projects", DETAIL))
     story.append(Spacer(1, 3))
     story.append(
         freelance_project(
             "<link href='https://autosortpro.com/#impact'>AutoSortPro (2024 - 2026)</link>",
             "Python, FastAPI, Electron, React, PostgreSQL",
             [
-                "Built FastAPI and PostgreSQL-backed file workflows with validation, OCR, searchable metadata, and export; integrated Auth0, Stripe, OpenAI, and AWS.",
-                "Investigated user issues through logs, API responses, and database checks. During its operation, AutoSortPro served 132 active users who organized 12.5K+ files.",
+                "Built a FastAPI backend for document uploads, OCR, search and export. Integrated Auth0, Stripe, OpenAI and AWS.",
+                "Developed the Electron desktop app. Its 132 active users organized over 12,500 files.",
             ],
         )
     )
@@ -175,7 +176,7 @@ def main(output=OUTPUT):
             "<link href='https://m2instacount.com/'>M2 InstaCount</link>",
             "Python, Flask, React, PostgreSQL | Product development and SEO",
             [
-                "Maintain and extend M2 InstaCount for Historia Emporium; manage Google Search Console.",
+                "Extend the inventory app for Historia Emporium and track search performance in Google Search Console.",
             ],
         )
     )
@@ -184,9 +185,9 @@ def main(output=OUTPUT):
             "<link href='https://sentinelinsulation.com'>Sentinel Insulation</link>",
             "Next.js, React, TypeScript, Tailwind, Supabase | WordPress",
             [
-                "Built a custom quote tool and expanded it into a mobile-friendly ERP on Vercel with Supabase PostgreSQL, Auth, and Storage.",
-                "Enforced assigned-job and office-only financial access with Supabase Row Level Security (RLS) and server-side checks; direct links cannot bypass document permissions.",
-                "Added shared scheduling, installer job updates/photos and material usage/returns, three-supplier price comparison and PDF orders, plus invoices, payments, commissions, and estimated-vs-actual profit calculations.",
+                "Built a quote tool and expanded it into a mobile-friendly ERP hosted on Vercel with Supabase.",
+                "Used Supabase Row Level Security and server-side document checks to limit installers to assigned jobs and restrict financial records to office staff.",
+                "Built crew scheduling, mobile work tickets and material tracking. Added price comparisons across three suppliers, PDF purchase orders, invoicing and estimated vs. actual profit calculations.",
                 "Rebuilt the WordPress site and continue to manage its SEO.",
             ],
         )
@@ -205,18 +206,17 @@ def main(output=OUTPUT):
             "Software Developer &amp; Ecommerce Operations  |  Historia Emporium  |  2023 - Aug 2026",
             "Python, Flask, React, PostgreSQL | Earlier order fulfillment, 2022 - 2023",
             [
-                "Moved from order fulfillment into software development after Flatiron School in 2023; built M2 InstaCount for barcode counts, receiving, and discrepancy review. One 4,500-SKU year-end count took 22 hours, down from 42.",
-                "Built browser-based picking for an Android scanner phone with Magento and Veeqo APIs; four timed picks averaged 22% less time than the prior Veeqo workflow.",
-                "Diagnosed thousands of missing Veeqo images as stale Magento cache links and removed broken references with the Veeqo API.",
-                "Built Python and Beautiful Soup scrapers for brand and consignment images, plus an eBay sold-listing price script matching name, brand, GTIN, and MPN.",
-                "Contributed to a listing pipeline using OpenCV for cropping and color correction and OpenAI API to prefill item data.",
-                "Trained a teammate in Cursor and secure API key handling; advised on project scope and system design.",
+                "Built M2 InstaCount for barcode-based receiving, inventory counts and discrepancy review. A year-end count of about 4,500 SKUs took 22 hours, down from 42.",
+                "Integrated the Magento and Veeqo APIs into a browser-based picking tool for an Android barcode scanner. Four timed picks averaged 22% less time than the previous workflow.",
+                "Wrote Python scrapers with Beautiful Soup to collect product images for new and consigned items.",
+                "Helped build a listing tool that crops and color-corrects photos with OpenCV, prefills item details via the OpenAI API and suggests prices from past eBay sales. Wrote the matching script using name, brand, GTIN and MPN.",
+                "Mentored a nontechnical teammate on safe use of AI coding tools and API key security. Regularly reviewed system designs and helped define project scope.",
             ],
         )
     )
     story.append(
         entry(
-            "Application Developer, Contract  |  OpenHome  |  Jan 2024 - Apr 2024",
+            "Application Developer (Grant-funded)  |  OpenHome  |  Jan 2024 - Apr 2024",
             "Python, OpenAI API | Voice OS prototype",
             [
                 "Built a therapist-style conversational app that summarized stored JSON chats for longer-term context.",
@@ -227,8 +227,8 @@ def main(output=OUTPUT):
     story.append(Paragraph("<b>Flatiron School</b>  |  Software Engineering Bootcamp, 2023", BODY))
     story.append(
         Paragraph(
-            "<b>Certifications</b>  |  "
-            "<link href='https://www.hackerrank.com/certificates/C0769D498A02'>HackerRank SQL (Intermediate)</link>, 2026  |  "
+            "<b>Certifications</b><br/>"
+            "<link href='https://www.hackerrank.com/certificates/C0769D498A02'>HackerRank SQL (Intermediate)</link>, 2026<br/>"
             "Registered Scrum Master (RSM), 2023 (expired 2024)",
             SMALL,
         )
