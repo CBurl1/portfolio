@@ -14,11 +14,10 @@ jest.mock("./components/ScrollToTop", () => function MockScrollToTop() {
 test("presents software engineering work and navigates to projects", () => {
   render(<App />);
 
-  expect(screen.getByText(/Collin Burleigh · Software Engineer/i)).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: /I build useful software/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /Collin Burleigh/i })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main-content");
 
-  fireEvent.click(screen.getByRole("link", { name: /Explore Projects/i }));
+  fireEvent.click(screen.getByRole("link", { name: /View projects/i }));
   expect(document.title).toBe("Projects | Collin Burleigh");
   expect(screen.getByRole("heading", { name: /Selected projects/i })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("aria-current", "page");
@@ -45,13 +44,22 @@ test("built and shipped shows the selected project's real workflow", () => {
   render(<MemoryRouter><HeroVisual /></MemoryRouter>);
 
   expect(screen.getByRole("button", { name: "M2 InstaCount" })).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByText("42 → 22 hours")).toBeInTheDocument();
-  expect(screen.getByText("One roughly 4,500-SKU year-end count")).toBeInTheDocument();
-
-  fireEvent.click(screen.getByRole("button", { name: "AutoSortPro" }));
-  expect(screen.getByRole("button", { name: "AutoSortPro" })).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByText("Find & export")).toBeInTheDocument();
-  expect(screen.getByText("12.5K+ files")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "View AutoSortPro project" })).toHaveAttribute("href", "/project#project-autosortpro");
-  expect(screen.queryByText("42 → 22 hours")).not.toBeInTheDocument();
+  const click = name => fireEvent.click(screen.getByRole("button", { name }));
+  click("Scan a roll");
+  click("Scan next roll");
+  click("Finish count");
+  expect(screen.getByText("1 roll short")).toBeInTheDocument();
+  click("Reset demo");
+  expect(screen.getByText("Scan a roll")).toBeInTheDocument();
+  click("AutoSortPro");
+  click("Read text with OCR");
+  click("File receipt");
+  expect(screen.getByText("2026-04-12_Pine-Supply.pdf")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /View AutoSortPro project/ })).toHaveAttribute("href", "/project#project-autosortpro");
+  click("Sentinel ERP");
+  expect(screen.getByText(/1,800/)).toBeInTheDocument();
+  click("Accept quote");
+  click("View installer ticket");
+  expect(screen.queryByText(/1,800/)).not.toBeInTheDocument();
+  expect(screen.getByText("12 Maple Lane")).toBeInTheDocument();
 });

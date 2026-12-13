@@ -1,3 +1,4 @@
+import Preview from "./Preview";
 import React, { useState } from "react";
 
 function SentinelGallery({ heading, intro, screens, imagePath, label }) {
@@ -12,10 +13,9 @@ function SentinelGallery({ heading, intro, screens, imagePath, label }) {
         <p>{intro}</p>
       </div>
       <div className="sentinel-gallery__content">
-        <a className={`sentinel-gallery__preview${screen.portrait ? " sentinel-gallery__preview--portrait" : ""}`} href={image} target="_blank" rel="noopener noreferrer" aria-label={`Open full ${screen.title} screenshot`}>
-          <img src={image} alt={`${screen.title}: ${screen.detail}`} width={screen.width} height={screen.height} loading="lazy" />
-          <span>Open full image ↗</span>
-        </a>
+        <Preview key={image} src={image} title={screen.title} alt={screen.detail}
+          width={screen.width} height={screen.height}
+          className={`sentinel-gallery__preview${screen.portrait ? " sentinel-gallery__preview--portrait" : ""}`} />
         <div className="sentinel-gallery__details">
           <div className="sentinel-gallery__controls" role="group" aria-label={`Choose a ${label.toLowerCase()} screenshot`}>
             {screens.map((item, index) => (
