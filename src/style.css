@@ -13,7 +13,8 @@ p{line-height:1.7}
 .btn-gradient,.btn-ghost,.btn-primary,.btn-outline-primary{display:inline-flex!important;align-items:center;justify-content:center;gap:.55rem;border-radius:6px!important;padding:.83rem 1.1rem!important;font-size:.86rem!important;font-weight:600!important;line-height:1.2!important;box-shadow:none!important;transition:background .18s ease,color .18s ease,transform .18s ease!important}
 .btn-gradient,.btn-primary{color:#fff!important;background:var(--blue)!important;border:1px solid var(--blue)!important}
 .btn-gradient:hover,.btn-primary:hover{color:#fff!important;background:var(--blue-dark)!important;border-color:var(--blue-dark)!important;transform:translateY(-2px)}
-.btn-ghost,.btn-outline-primary{color:var(--blue)!important;background:transparent!important;border:1px solid var(--blue)!important}
+/* Switch foreground and background together to preserve contrast during hover. */
+.btn-ghost,.btn-outline-primary{color:var(--blue)!important;background:transparent!important;border:1px solid var(--blue)!important;transition:transform .18s ease!important}
 .btn-ghost:hover,.btn-outline-primary:hover{color:#fff!important;background:var(--blue)!important;transform:translateY(-2px)}
 
 /* Navigation */
