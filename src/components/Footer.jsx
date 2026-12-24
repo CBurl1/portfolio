@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Container } from "react-bootstrap";
 import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
@@ -20,6 +21,7 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {year} Collin Burleigh</span>
+          <Link to="/privacy">Privacy &amp; site use</Link>
         </div>
       </Container>
     </footer>

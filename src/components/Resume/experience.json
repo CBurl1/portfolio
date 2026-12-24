@@ -1,0 +1,66 @@
+{
+  "skills": {
+    "Languages": "Python, TypeScript, JavaScript, SQL",
+    "Backend & data": "FastAPI, Flask, PostgreSQL, Supabase, REST APIs, pytest",
+    "Frontend & desktop": "Next.js, React, Electron, Tailwind CSS, HTML/CSS",
+    "Cloud & integrations": "AWS, Vercel, Magento 2 API, Veeqo API, Auth0, Stripe, OpenAI API, Git"
+  },
+  "projects": [
+    {
+      "title": "AutoSortPro (2024 - 2026)",
+      "href": "https://autosortpro.com/#impact",
+      "detail": "Python, FastAPI, Electron, React, PostgreSQL",
+      "bullets": [
+        "Built a FastAPI backend for document uploads, OCR, search and export. Integrated Auth0, Stripe, OpenAI and AWS.",
+        "Developed the Electron desktop app. Its 132 active users organized over 12,500 files."
+      ]
+    },
+    {
+      "title": "M2 InstaCount",
+      "href": "https://m2instacount.com/",
+      "detail": "Python, Flask, React, PostgreSQL | Product development and SEO",
+      "bullets": [
+        "Extend the inventory app for Historia Emporium and track search performance in Google Search Console."
+      ]
+    },
+    {
+      "title": "Sentinel Insulation",
+      "href": "https://sentinelinsulation.com",
+      "detail": "Next.js, React, TypeScript, Tailwind, Supabase | WordPress",
+      "bullets": [
+        "Built a quote tool and expanded it into a mobile-friendly ERP hosted on Vercel with Supabase.",
+        "Used Supabase Row Level Security and server-side document checks to limit installers to assigned jobs and restrict financial records to office staff.",
+        "Built crew scheduling, mobile work tickets and material tracking. Added price comparisons across three suppliers, PDF purchase orders, invoicing and estimated vs. actual profit calculations.",
+        "Rebuilt the WordPress site and continue to manage its SEO."
+      ]
+    },
+    {
+      "title": "Spencer Burleigh",
+      "href": "https://spencerburleigh.com",
+      "detail": "Jekyll, JavaScript | One-year engagement",
+      "bullets": [
+        "Redesigned the Jekyll frontend, fixed image and path bugs, and built an S3-backed photo feed with a bucket policy."
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "title": "Software Developer & Ecommerce Operations  |  Historia Emporium  |  2023 - Aug 2026",
+      "detail": "Python, Flask, React, PostgreSQL | Earlier order fulfillment, 2022 - 2023",
+      "bullets": [
+        "Built M2 InstaCount for barcode-based receiving, inventory counts and discrepancy review. A year-end count of about 4,500 SKUs took 22 hours, down from 42.",
+        "Integrated the Magento and Veeqo APIs into a browser-based picking tool for an Android barcode scanner. Four timed picks averaged 22% less time than the previous workflow.",
+        "Wrote Python scrapers with Beautiful Soup to collect product images for new and consigned items.",
+        "Helped build a listing tool that crops and color-corrects photos with OpenCV, prefills item details via the OpenAI API and suggests prices from past eBay sales. Wrote the matching script using name, brand, GTIN and MPN.",
+        "Mentored a nontechnical teammate on safe use of AI coding tools and API key security. Regularly reviewed system designs and helped define project scope."
+      ]
+    },
+    {
+      "title": "Application Developer (Grant-funded)  |  OpenHome  |  Jan 2024 - Apr 2024",
+      "detail": "Python, OpenAI API | Voice OS prototype",
+      "bullets": [
+        "Built a therapist-style conversational app that summarized stored JSON chats for longer-term context."
+      ]
+    }
+  ]
+}

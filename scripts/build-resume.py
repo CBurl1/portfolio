@@ -2,6 +2,8 @@
 """Generate the one-page software engineering resume used by the site."""
 
 import argparse
+import json
+from html import escape
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -141,7 +143,7 @@ def main(output=OUTPUT):
         Paragraph("SOFTWARE ENGINEER  |  PYTHON BACKEND", HEADLINE),
         Spacer(1, 3),
         Paragraph(
-            "New Hampshire, USA  |  603-617-9989  |  "
+            "New Hampshire, USA  |  "
             "<link href='mailto:me@collinburleigh.com'>me@collinburleigh.com</link>"
             "<br/><link href='https://collinburleigh.com'>collinburleigh.com</link>  |  "
             "<link href='https://www.linkedin.com/in/burleighcollin'>linkedin.com/in/burleighcollin</link>  |  "
@@ -150,79 +152,19 @@ def main(output=OUTPUT):
         ),
     ]
     story += section("Technical skills")
-    skills = [
-        ("Languages", "Python, TypeScript, JavaScript, SQL"),
-        ("Backend &amp; data", "FastAPI, Flask, PostgreSQL, Supabase, REST APIs, pytest"),
-        ("Frontend &amp; desktop", "Next.js, React, Electron, Tailwind CSS, HTML/CSS"),
-        ("Cloud &amp; integrations", "AWS, Vercel, Magento 2 API, Veeqo API, Auth0, Stripe, OpenAI API, Git"),
-    ]
-    story.extend(Paragraph(f"<b>{label}:</b> {value}", SMALL) for label, value in skills)
+    source = Path(__file__).resolve().parents[1] / "src/components/Resume/experience.json"
+    experience = json.loads(source.read_text(encoding="utf-8"))
+    for label, value in experience["skills"].items():
+        story.append(Paragraph(f"<b>{escape(label)}:</b> {escape(value)}", SMALL))
     story += section("Engineering experience")
     story.append(Paragraph("Independent Software Developer  |  Jun 2023 - Present", ITEM))
     story.append(Paragraph("Selected freelance and independent projects", DETAIL))
     story.append(Spacer(1, 3))
-    story.append(
-        freelance_project(
-            "<link href='https://autosortpro.com/#impact'>AutoSortPro (2024 - 2026)</link>",
-            "Python, FastAPI, Electron, React, PostgreSQL",
-            [
-                "Built a FastAPI backend for document uploads, OCR, search and export. Integrated Auth0, Stripe, OpenAI and AWS.",
-                "Developed the Electron desktop app. Its 132 active users organized over 12,500 files.",
-            ],
-        )
-    )
-    story.append(
-        freelance_project(
-            "<link href='https://m2instacount.com/'>M2 InstaCount</link>",
-            "Python, Flask, React, PostgreSQL | Product development and SEO",
-            [
-                "Extend the inventory app for Historia Emporium and track search performance in Google Search Console.",
-            ],
-        )
-    )
-    story.append(
-        freelance_project(
-            "<link href='https://sentinelinsulation.com'>Sentinel Insulation</link>",
-            "Next.js, React, TypeScript, Tailwind, Supabase | WordPress",
-            [
-                "Built a quote tool and expanded it into a mobile-friendly ERP hosted on Vercel with Supabase.",
-                "Used Supabase Row Level Security and server-side document checks to limit installers to assigned jobs and restrict financial records to office staff.",
-                "Built crew scheduling, mobile work tickets and material tracking. Added price comparisons across three suppliers, PDF purchase orders, invoicing and estimated vs. actual profit calculations.",
-                "Rebuilt the WordPress site and continue to manage its SEO.",
-            ],
-        )
-    )
-    story.append(
-        freelance_project(
-            "<link href='https://spencerburleigh.com'>Spencer Burleigh</link>",
-            "Jekyll, JavaScript | One-year engagement",
-            [
-                "Redesigned the Jekyll frontend, fixed image and path bugs, and built an S3-backed photo feed with a bucket policy.",
-            ],
-        )
-    )
-    story.append(
-        entry(
-            "Software Developer &amp; Ecommerce Operations  |  Historia Emporium  |  2023 - Aug 2026",
-            "Python, Flask, React, PostgreSQL | Earlier order fulfillment, 2022 - 2023",
-            [
-                "Built M2 InstaCount for barcode-based receiving, inventory counts and discrepancy review. A year-end count of about 4,500 SKUs took 22 hours, down from 42.",
-                "Integrated the Magento and Veeqo APIs into a browser-based picking tool for an Android barcode scanner. Four timed picks averaged 22% less time than the previous workflow.",
-                "Wrote Python scrapers with Beautiful Soup to collect product images for new and consigned items.",
-                "Helped build a listing tool that crops and color-corrects photos with OpenCV, prefills item details via the OpenAI API and suggests prices from past eBay sales. Wrote the matching script using name, brand, GTIN and MPN.",
-                "Mentored a nontechnical teammate on safe use of AI coding tools and API key security. Regularly reviewed system designs and helped define project scope.",
-            ],
-        )
-    )
-    story.append(
-        entry(
-            "Application Developer (Grant-funded)  |  OpenHome  |  Jan 2024 - Apr 2024",
-            "Python, OpenAI API | Voice OS prototype",
-            [
-                "Built a therapist-style conversational app that summarized stored JSON chats for longer-term context.",
-            ],
-        )
-    )
+    for project in experience["projects"]:
+        link = f"<link href='{escape(project['href'])}'>{escape(project['title'])}</link>"
+        story.append(freelance_project(link, escape(project["detail"]), list(map(escape, project["bullets"]))))
+    for role in experience["roles"]:
+        story.append(entry(escape(role["title"]), escape(role["detail"]), list(map(escape, role["bullets"]))))
     story += section("Education")
     story.append(Paragraph("<b>Flatiron School</b>  |  Software Engineering Bootcamp, 2023", BODY))
     story.append(

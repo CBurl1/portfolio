@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
@@ -16,6 +16,7 @@ function NavBar() {
   const [expand, updateExpanded] = useState(false);
   const [navColour, updateNavbar] = useState(false);
   const location = useLocation();
+  const toggle = useRef(null);
 
   useEffect(() => {
     function scrollHandler() {
@@ -30,6 +31,15 @@ function NavBar() {
   return (
     <Navbar
       expanded={expand}
+      onKeyDown={event => {
+        if (expand && event.key === "Escape") {
+          updateExpanded(false);
+          toggle.current.focus();
+        }
+      }}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) updateExpanded(false);
+      }}
       fixed="top"
       expand="md"
       className={navColour ? "sticky" : "navbar"}
@@ -39,9 +49,11 @@ function NavBar() {
           CB
         </Navbar.Brand>
         <Navbar.Toggle
+          ref={toggle}
+          aria-expanded={expand}
           aria-controls="responsive-navbar-nav"
           onClick={() => {
-            updateExpanded(expand ? false : "expanded");
+            updateExpanded(!expand);
           }}
         >
           <span></span>

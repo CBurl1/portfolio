@@ -28,7 +28,11 @@ npm start
 
 Run the Vitest suite with `npm test` and check dependencies with `npm audit`. Create a production build in `build/` with `npm run build` and serve it locally with `npm run preview`.
 
-The résumé PDF is generated from `scripts/build-resume.py` using ReportLab. The social sharing image is generated from `public/og-image.svg` with `npm run build:og`.
+The HTML résumé and PDF share skills and work history in `src/components/Resume/experience.json`. After editing that file, regenerate the one-page PDF with `python3 scripts/build-resume.py` (requires ReportLab). Both formats use email as the contact method. The social sharing image is generated from `public/og-image.svg` with `npm run build:og`.
+
+## Local browser checks
+
+After building, run `npm run preview -- --host 127.0.0.1 --port 4191 --strictPort` and in another terminal run `python3 scripts/check-portfolio.py` with Python Playwright and Chromium installed. Set `AXE_JS` to a local axe-core script to include accessibility scans. The preview uses the response headers and legacy PDF route from `vercel.json`. Hosting and CDN settings must be verified separately on release.
 
 ## Contact
 

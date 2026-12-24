@@ -22,6 +22,10 @@ const pages = {
     description:
       "See how Collin Burleigh's Sentinel Insulation quote builder expanded into an accepted-quote and job handoff workspace, with fictional demo screenshots.",
   },
+  "/privacy": {
+    title: "Privacy & site use | Collin Burleigh",
+    description: "How this portfolio handles visits and email, plus project credits and contact information.",
+  },
   "/resume": {
     title: "Résumé | Collin Burleigh",
     description:
@@ -38,8 +42,9 @@ function PageMeta() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const page = pages[pathname] || pages["/"];
-    const url = `https://collinburleigh.com${pathname === "/" ? "/" : pathname}`;
+    const path = pathname.replace(/\/+$/, "") || "/";
+    const page = pages[path] || pages["/"];
+    const url = `https://www.collinburleigh.com${path}`;
 
     document.title = page.title;
     setContent('meta[name="description"]', page.description);

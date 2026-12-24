@@ -3,6 +3,7 @@ import { Container } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import { AiOutlineDownload } from "react-icons/ai";
 import { FiExternalLink, FiFileText } from "react-icons/fi";
+import ResumeText from "./ResumeText";
 import PageHeader from "../PageHeader";
 import pdf from "../../Assets/Collin_Burleigh_Software_Engineer_Resume.pdf";
 
@@ -13,11 +14,13 @@ const ResumePreview = lazy(() => import("./ResumePreview").catch(() => ({
 function ResumeNew() {
   const frameRef = useRef(null);
   const [pageWidth, setPageWidth] = useState(612);
-  const [showPreview, setShowPreview] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 768px)").matches);
+  const [wide, setWide] = useState(() => window.matchMedia("(min-width: 768px)").matches);
+  const [readText, setReadText] = useState(false);
+  const showPreview = wide && !readText;
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 768px)");
-    const update = () => setShowPreview(media.matches);
+    const update = () => setWide(media.matches);
     update();
     if (media.addEventListener) {
       media.addEventListener("change", update);
@@ -52,10 +55,7 @@ function ResumeNew() {
   return (
     <Container fluid className="resume-section">
       <Container>
-        <PageHeader
-          title="Résumé"
-
-        />
+        <PageHeader title="Résumé" />
 
         <div className="resume-toolbar">
           <div className="resume-toolbar__file">
@@ -63,6 +63,11 @@ function ResumeNew() {
             <div><strong>Software engineer résumé</strong><span>One-page PDF</span></div>
           </div>
           <div className="resume-actions">
+            {wide && (
+              <Button className="btn-ghost" variant="outline-primary" onClick={() => setReadText(!readText)}>
+                {readText ? "Show PDF preview" : "Read as text"}
+              </Button>
+            )}
             <Button variant="primary" href={pdf} download="Collin_Burleigh_Software_Engineer_Resume.pdf">
               <AiOutlineDownload aria-hidden="true" /> Download PDF
             </Button>
@@ -82,16 +87,7 @@ function ResumeNew() {
             </div>
           </>
         ) : (
-          <section className="resume-mobile-summary" aria-label="Résumé highlights">
-            <h2>At a glance</h2>
-            <p>I build Python backends with Flask or FastAPI and use PostgreSQL for storage.</p>
-            <ul>
-              <li><strong>M2 InstaCount:</strong> I built and maintain the tools Historia Emporium uses to receive shipments, count stock and pick orders.</li>
-              <li><strong>Sentinel Insulation:</strong> I connected customer estimates to the work tickets installers use on site.</li>
-              <li><strong>AutoSortPro:</strong> 132 active users organized 12,500+ files before the service closed.</li>
-            </ul>
-            <p>Flatiron School Software Engineering program, 2023. Download the PDF for experience, skills, and education details.</p>
-          </section>
+          <ResumeText />
         )}
       </Container>
     </Container>

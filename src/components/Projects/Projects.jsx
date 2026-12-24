@@ -9,7 +9,7 @@ function Projects() {
       <Container>
         <PageHeader title="Selected projects" />
         <div className="projects-grid">
-          <div className="project-card project-card--feature" id="project-m2">
+          <div className="project-card project-card--feature" tabIndex={-1} id="project-m2">
             <ProjectCard
               visualKind="inventory"
               preview={{ src: "/project-previews/m2-receiving-demo.jpg", alt: "M2 InstaCount receiving screen from a public demo recording, showing barcode scanning and a scanned-item summary", width: 1200, height: 668 }}
@@ -25,7 +25,7 @@ function Projects() {
             />
           </div>
 
-          <div className="project-card" id="project-sentinel">
+          <div className="project-card" tabIndex={-1} id="project-sentinel">
             <ProjectCard
               visualKind="field"
               preview={{ src: "/sentinel-phase1-demo/01-phase1-dashboard.jpg", alt: "Fictional-data Sentinel Phase 1 operations overview showing quotes and jobs needing attention", width: 1890, height: 1008 }}
@@ -40,13 +40,13 @@ function Projects() {
             />
           </div>
 
-          <div className="project-card" id="project-autosortpro">
+          <div className="project-card" tabIndex={-1} id="project-autosortpro">
             <ProjectCard
               visualKind="files"
               preview={{ src: "/project-previews/autosortpro-upload-demo.webp", alt: "AutoSortPro demo upload interface with sample files selected for processing", width: 1200, height: 907 }}
               title="AutoSortPro"
-              description="With AutoSortPro, you could drop in a batch of scans, search the text with OCR and correct the details before exporting. I built the API with FastAPI and the desktop app with Electron. The service has since closed."
-              result="132 active users organized 12.5K+ files."
+              description="With AutoSortPro, you could drop in a batch of scans, search the text with OCR and correct the details before exporting. I built the API with FastAPI and the desktop app with Electron."
+              result="Before it closed, 132 active users organized 12.5K+ files."
               tags={["Python", "FastAPI", "Electron", "PostgreSQL"]}
               demoLink="https://autosortpro.com/#impact"
               buttonText="View case study"
@@ -59,7 +59,7 @@ function Projects() {
               visualKind="photography"
               preview={{ src: "/project-previews/spencer-photo-feed.jpg", alt: "Spencer Burleigh's photo feed showing a three-column gallery of architecture and travel photographs", width: 890, height: 300 }}
               title="Spencer Burleigh"
-              description="I redesigned Spencer’s site and maintained it for a year. I set up an S3 bucket and its access policy so the gallery could fetch photos directly."
+              description="Spencer Burleigh’s photography is featured in this gallery. I redesigned his site and maintained it for a year. I set up an S3 bucket and its access policy so the gallery could fetch photos directly."
               tags={["Jekyll", "JavaScript", "Amazon S3"]}
               demoLink="https://spencerburleigh.com/"
               buttonText="Visit website"

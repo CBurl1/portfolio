@@ -75,3 +75,38 @@ test("unknown routes return to the homepage", () => {
   expect(window.location.pathname).toBe("/");
   expect(screen.getByRole("heading", { name: "Collin Burleigh" })).toBeInTheDocument();
 });
+
+test("links to the privacy and contact notice from the footer", () => {
+  render(<App />);
+  const link = screen.getByRole("link", { name: "Privacy & site use" });
+  expect(link).toHaveAttribute("href", "/privacy");
+  fireEvent.click(link);
+  expect(document.title).toBe("Privacy & site use | Collin Burleigh");
+  expect(screen.getByRole("heading", { name: "Privacy & site use" })).toBeInTheDocument();
+  expect(screen.getByRole("main")).toHaveFocus();
+  expect(screen.getByText(/Cloudflare and Vercel/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Email Collin/ })).toHaveAttribute("href", "mailto:me@collinburleigh.com");
+});
+
+test("mobile visitors can read the complete résumé without loading the PDF", () => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+  }));
+  window.history.replaceState({}, "", "/resume");
+  render(<App />);
+  for (const name of ["Technical skills", "Engineering experience", "Education and certifications", "Additional experience"]) {
+    expect(screen.getByRole("heading", { name })).toBeVisible();
+  }
+  expect(screen.getByText(/US Foods/)).toBeVisible();
+  expect(screen.getByText(/22% less time/)).toBeVisible();
+  expect(document.querySelector(".resume-frame")).toBeNull();
+});
+
+test("project screenshots keep a direct link without a native dialog", () => {
+  window.history.replaceState({}, "", "/project");
+  render(<App />);
+  const opener = screen.getByRole("link", { name: "Open full M2 InstaCount screenshot" });
+  expect(opener).toHaveAttribute("href", "/project-previews/m2-receiving-demo.jpg");
+  expect(opener.querySelector("img")).toHaveAccessibleName(/receiving screen/);
+  expect(screen.getByRole("link", {name:"View the photo feed"})).toHaveAttribute("rel", "noopener noreferrer");
+});

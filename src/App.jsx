@@ -5,6 +5,7 @@ import About from "./components/About/About";
 import Projects from "./components/Projects/Projects";
 import SentinelQuoteBuilder from "./components/Projects/SentinelQuoteBuilder";
 import ResumeNew from "./components/Resume/ResumeNew";
+import Privacy from "./components/Privacy";
 import Footer from "./components/Footer";
 import {
   BrowserRouter as Router,
@@ -32,6 +33,7 @@ function App() {
           <Route path="/project/sentinel-quote-builder" element={<SentinelQuoteBuilder />} />
           <Route path="/about" element={<About />} />
           <Route path="/resume" element={<ResumeNew />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes></main>
         <Footer />
